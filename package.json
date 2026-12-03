@@ -1,0 +1,25 @@
+{
+  "name": "verdict-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A command-line market board built on @verdict-protocol/sdk - create, list, and inspect Verdict prediction markets from your terminal.",
+  "bin": {
+    "verdict": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "postinstall": "node scripts/patch-pyth-jito.cjs",
+    "verdict": "npm run -s build && node dist/cli.js"
+  },
+  "dependencies": {
+    "@pythnetwork/hermes-client": "^3.1.0",
+    "@pythnetwork/pyth-solana-receiver": "^0.17.0",
+    "@solana/web3.js": "^1.98.0",
+    "@verdict-protocol/sdk": "^0.1.5"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}
